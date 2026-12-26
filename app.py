@@ -12,6 +12,9 @@ app = Flask(__name__, template_folder="templates", static_folder="static")
 model = joblib.load("random_forest_model.joblib")
 vectorizer = joblib.load("tfidf_vectorizer.joblib")
 
+# Class numbers used by the trained model
+LABELS = {0: "Fake", 1: "Real"}
+
 # Define the root route
 @app.route("/")
 def home():
@@ -29,10 +32,15 @@ def predict():
     # Preprocess and predict
     preprocessed_news = preprocess_text(news)
     vectorized_news = vectorizer.transform([preprocessed_news])
+
+    # With no known words, the model would fall back to "Fake" without any evidence
+    if vectorized_news.nnz == 0:
+        return render_template("index.html", result="Please enter more English news text.", result_class="error", user_input=news)
+
     probabilities = model.predict_proba(vectorized_news)
     prediction = model.predict(vectorized_news)[0]
-    label = "Real" if prediction == 0 else "Real"
-    result_class = "real" if prediction == 0 else "real"
+    label = LABELS[int(prediction)]
+    result_class = label.lower()
 
     print(f"Input: {news}")
     print(f"Preprocessed: {preprocessed_news}")
@@ -50,4 +58,4 @@ def preprocess_text(text):
     return " ".join(words)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()

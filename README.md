@@ -125,6 +125,7 @@ Random Forest was selected as the final model because it offered:
 ```text
 Fake-News-Detection/
 ├── app.py
+├── requirements.txt
 ├── random_forest_model.joblib
 ├── tfidf_vectorizer.joblib
 ├── static/
@@ -146,17 +147,15 @@ Fake-News-Detection/
 
 ### Requirements
 
-- Python 3.x
-- Flask
-- scikit-learn
-- joblib
-- pandas
-- numpy
+- Python 3.11 (tested)
+- Packages listed in `requirements.txt`
+
+The saved model was created with scikit-learn 1.2.2, so use the pinned versions.
 
 ### Install Dependencies
 
 ```bash
-pip install flask scikit-learn joblib pandas numpy
+pip install -r requirements.txt
 ```
 
 ### Run the Application
@@ -179,6 +178,12 @@ http://127.0.0.1:5000
 - Improve contextual understanding of articles
 - Expand the dataset with more diverse domains
 - Deploy the application as a scalable cloud-based service
+
+## Limitations
+
+- The model learns writing style and word patterns. It does not check facts.
+- Short or neutral text may be labelled **Fake** because it gives the model little evidence.
+- It was trained on past news articles, so it may be less reliable on newer topics or other sources.
 
 ## Notes
 
